@@ -2,7 +2,7 @@ The WHOI HABHub application data visualizations are based on data provided by a 
 
 ## Data Format
 
-All API geospatial data is returned in standard GEOJSON format [https://geojson.org]
+All API geospatial data is returned in standard GEOJSON format - https://geojson.org
 
 ## Data Sources
 
