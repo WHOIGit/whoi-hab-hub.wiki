@@ -14,6 +14,8 @@ This data source provides Cell Concentration data collected from IFCBs at fixed 
 
 API Endpoint: https://habhub.whoi.edu/services/api/v1/ifcb-datasets/
 
+Example request with date filters: https://habhub.whoi.edu/services/api/v1/ifcb-datasets/?start_date=2018-09-01&end_date=2023-09-01
+
 Available filters:
 * start_date (YYYY-MM-DD format) - start date of the requested date range. Defaults to 5 years before the current date. ex: `start_date=2020-12-01`
 * end_date (YYYY-MM-DD format) - end date of the requested date range. Defaults to the current date. ex: `end_date=2023-12-31`
