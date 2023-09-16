@@ -12,7 +12,8 @@ There are four different HAB data sources that are available from the API.
 
 This data source provides Cell Concentration data collected from IFCBs at fixed locations.
 
-API Endpoint: https://habhub.whoi.edu/services/api/v1/ifcb-datasets/
+All Locations Endpoint: https://habhub.whoi.edu/services/api/v1/ifcb-datasets/
+Single Location Endpoint: https://habhub.whoi.edu/services/api/v1/ifcb-datasets/[location_id]
 
 Example request with date filters: https://habhub.whoi.edu/services/api/v1/ifcb-datasets/?start_date=2018-09-01&end_date=2023-09-01
 
@@ -22,3 +23,17 @@ Available filters:
 * seasonal (true/false) - if true, API will return yearly chunks of seasonal data based on the `start_date` month and the `end_date` month. For example, a request of `start_date=1989-06-01&end_date=2011-08-31&seasonal=true` would return only the summer months of June-August for the years from 1989-2011. Defaults to `false`
 * exclude_month_range (true/false) - Used in conjunction with the `seasonal` filter. If `seasonal` filter is `true`, setting `exclude_month_range=true` will return yearly chunks of data that exclude the selected start and end months. For example, a request of `start_date=1989-06-01&end_date=2011-08-31&seasonal=true&exclude_month_range=true` would return all yearly data except for the summer months of June-August for the years from 1989-2011. Defaults to `false`
 
+### Cell Concentrations (Spatial Grid)
+
+This data source provides Cell Concentration data collected from IFCBs at all locations (including both fixed and cruise-based datasets) that is then collected and binned into a geospatial grid that covers the HABHub's full geographic range.
+
+Endpoint: https://habhub.whoi.edu/services/api/v1/ifcb-spatial-grid/
+
+Example request with date filters: https://habhub.whoi.edu/services/api/v1/ifcb-spatial-grid/?start_date=2018-09-01&end_date=2023-09-01&grid_level=0.5
+
+Available filters:
+* start_date (YYYY-MM-DD format) - start date of the requested date range. Defaults to 1 year before the current date. ex: `start_date=2020-12-01`
+* end_date (YYYY-MM-DD format) - end date of the requested date range. Defaults to the current date. ex: `end_date=2023-12-31`
+* grid_level (decimal format) - changes the size of the geospatial grid. A smaller number means the data is binned into a smaller grid, larger number means larger grid squares. ex: `grid_level=0.5`
+* seasonal (true/false) - if true, API will return yearly chunks of seasonal data based on the `start_date` month and the `end_date` month. For example, a request of `start_date=1989-06-01&end_date=2011-08-31&seasonal=true` would return only the summer months of June-August for the years from 1989-2011. Defaults to `false`
+* exclude_month_range (true/false) - Used in conjunction with the `seasonal` filter. If `seasonal` filter is `true`, setting `exclude_month_range=true` will return yearly chunks of data that exclude the selected start and end months. For example, a request of `start_date=1989-06-01&end_date=2011-08-31&seasonal=true&exclude_month_range=true` would return all yearly data except for the summer months of June-August for the years from 1989-2011. Defaults to `false`
