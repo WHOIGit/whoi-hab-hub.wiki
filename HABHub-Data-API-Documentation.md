@@ -15,7 +15,7 @@ This data source provides Cell Concentration data collected from IFCBs at fixed 
 All Locations Endpoint: https://habhub.whoi.edu/services/api/v1/ifcb-datasets/
 Single Location Endpoint: https://habhub.whoi.edu/services/api/v1/ifcb-datasets/[location_id]
 
-Example request with date filters: https://habhub.whoi.edu/services/api/v1/ifcb-datasets/?start_date=2018-09-01&end_date=2023-09-01
+Example request with date filters: https://habhub.whoi.edu/services/api/v1/ifcb-datasets/?start_date=2023-09-01&end_date=2023-09-30
 
 Available filters:
 * start_date (YYYY-MM-DD format) - start date of the requested date range. Defaults to 1 year before the current date. ex: `start_date=2020-12-01`
@@ -29,7 +29,7 @@ This data source provides Cell Concentration data collected from IFCBs at all lo
 
 Endpoint: https://habhub.whoi.edu/services/api/v1/ifcb-spatial-grid/
 
-Example request with date filters: https://habhub.whoi.edu/services/api/v1/ifcb-spatial-grid/?start_date=2018-09-01&end_date=2023-09-01&grid_level=0.5
+Example request with date filters: https://habhub.whoi.edu/services/api/v1/ifcb-spatial-grid/?start_date=2023-09-01&end_date=2023-09-30&grid_level=0.5
 
 Available filters:
 * start_date (YYYY-MM-DD format) - start date of the requested date range. Defaults to 1 year before the current date. ex: `start_date=2020-12-01`
