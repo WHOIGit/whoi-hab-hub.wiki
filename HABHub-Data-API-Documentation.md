@@ -77,7 +77,7 @@ Example request with all filters: https://habhub.whoi.edu/services/api/v1/area-c
 
 Below is a basic code example of how to use the Python Request library to make an API request:
 
-```
+~~~
 import requests
 
 params = {
@@ -88,4 +88,4 @@ params = {
 }
 r = requests.get("https://habhub.whoi.edu/services/api/v1/stations/", params=params)
 print(r.text)
-```
+~~~
