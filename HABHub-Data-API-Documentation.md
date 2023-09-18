@@ -16,7 +16,7 @@ All Locations Endpoint: https://habhub.whoi.edu/services/api/v1/ifcb-datasets/
 
 Example request with date filters: https://habhub.whoi.edu/services/api/v1/ifcb-datasets/?start_date=2023-09-01&end_date=2023-09-30
 
-Location Detail Endpoint: https://habhub.whoi.edu/services/api/v1/ifcb-datasets/[location_id_number]
+Location Detail Endpoint: [https://habhub.whoi.edu/services/api/v1/ifcb-datasets/[location_id_number]]
 
 Example request with date filters: https://habhub.whoi.edu/services/api/v1/ifcb-datasets/2/?start_date=2023-09-01&end_date=2023-09-30
 
