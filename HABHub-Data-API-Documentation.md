@@ -73,7 +73,7 @@ Example request with all filters: https://habhub.whoi.edu/services/api/v1/area-c
 * exclude_month_range (true/false) - Used in conjunction with the `seasonal` filter. If `seasonal` filter is `true`, setting `exclude_month_range=true` will return yearly chunks of data that exclude the selected start and end months. For example, a request of `start_date=1989-06-01&end_date=2011-08-31&seasonal=true&exclude_month_range=true` would return all yearly data except for the summer months of June-August for the years from 1989-2011. Defaults to `false`
 * states (comma separated list of state abbreviations) - filter results to only selected states. ex `states=MA,NH`
 
-## Python Example
+## Python Usage Example
 
 Below is a basic code example of how to use the [Python Requests](https://requests.readthedocs.io) library to make an API request:
 
