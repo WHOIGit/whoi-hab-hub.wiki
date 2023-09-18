@@ -1,4 +1,4 @@
-The WHOI HABHub application data visualizations are based on data provided by a REST API. This data is also available for public download as long as the WHOI HABHub [https://habhub.whoi.edu] is cited as the data source.
+The WHOI HABHub application data visualizations are based on geospatial data provided by a REST API. This data is also available for public use as long as the WHOI HABHub [https://habhub.whoi.edu] is cited as the data source.
 
 ## Data Format
 
