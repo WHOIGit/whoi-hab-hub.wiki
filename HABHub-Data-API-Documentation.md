@@ -75,7 +75,7 @@ Example request with all filters: https://habhub.whoi.edu/services/api/v1/area-c
 
 ## Python Example
 
-Below is a basic code example of how to use the Python Request library to make an API request:
+Below is a basic code example of how to use the [Python Requests] (https://requests.readthedocs.io) library to make an API request:
 
 ~~~
 import requests
