@@ -1,4 +1,4 @@
-The WHOI HABHub application data visualizations are based on data provided by a REST API. This data is also available for public download as long as the WHOI HABHub [https://github.com/WHOIGit/whoi-hab-hub] is cited as the data source.
+The WHOI HABHub application data visualizations are based on data provided by a REST API. This data is also available for public download as long as the WHOI HABHub [https://habhub.whoi.edu] is cited as the data source.
 
 ## Data Format
 
@@ -72,3 +72,19 @@ Example request with all filters: https://habhub.whoi.edu/services/api/v1/area-c
 * seasonal (true/false) - if true, API will return yearly chunks of seasonal data based on the `start_date` month and the `end_date` month. For example, a request of `start_date=1989-06-01&end_date=2011-08-31&seasonal=true` would return only the summer months of June-August for the years from 1989-2011. Defaults to `false`
 * exclude_month_range (true/false) - Used in conjunction with the `seasonal` filter. If `seasonal` filter is `true`, setting `exclude_month_range=true` will return yearly chunks of data that exclude the selected start and end months. For example, a request of `start_date=1989-06-01&end_date=2011-08-31&seasonal=true&exclude_month_range=true` would return all yearly data except for the summer months of June-August for the years from 1989-2011. Defaults to `false`
 * states (comma separated list of state abbreviations) - filter results to only selected states. ex `states=MA,NH`
+
+## Python Example
+
+Below is a basic code example of how to use the Python Request library to make an API request:
+
+`import requests
+
+params = {
+    'action': 'subscribe',
+    'callbackurl': '',
+    'comment': '',
+    'oauth_consumer_key': '',
+    'oauth_nonce': '',
+    # more key=value pairs as appeared in your query string
+}
+r = requests.get("http://wbsapi.withings.net/notify", params=params)`
