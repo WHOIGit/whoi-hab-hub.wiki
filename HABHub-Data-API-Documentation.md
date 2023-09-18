@@ -10,7 +10,7 @@ There are four different HAB data sources that are available from the API.
 
 ### Cell Concentration and Biovolume Data (Fixed Locations)
 
-This data source provides Cell Concentration data collected from IFCBs at fixed locations. The All Locations endpoint only returns aggregated Max/Mean data for each location. To view the full time-series data for each location, you need to use the Location Detail endpoint to view a specific location by its numeric `id` (ex: 1)
+This data source provides Cell Concentration data collected from IFCBs at fixed locations. The All Locations endpoint only returns aggregated Max/Mean data for each location. To view the full time-series data for each location, you need to use the Location Detail endpoint to view a specific location by its numeric `id` property (ex: 1)
 
 All Locations Endpoint: https://habhub.whoi.edu/services/api/v1/ifcb-datasets/
 
@@ -28,11 +28,15 @@ Available filters:
 
 ### Cell Concentrations and Biovolume Data (Spatial Grid)
 
-This data source provides Cell Concentration data collected from IFCBs at all locations (including both fixed and cruise-based datasets) that is then collected and binned into a geospatial grid that covers the HABHub's full geographic range.
+This data source provides Cell Concentration data collected from IFCBs at all locations (including both fixed and cruise-based datasets) that is then collected and binned into a geospatial grid that covers the HABHub's full geographic range. The All Grid Squares endpoint only returns aggregated Max/Mean data for each grid square. To view the full time-series data for each grid square, you need to use the Grid Square Detail endpoint to view a specific grid by its string geohash `id` property (ex: drxxk)
 
-Endpoint: https://habhub.whoi.edu/services/api/v1/ifcb-spatial-grid/
+All Grid Squares Endpoint: https://habhub.whoi.edu/services/api/v1/ifcb-spatial-grid/
 
 Example request with date filters: https://habhub.whoi.edu/services/api/v1/ifcb-spatial-grid/?start_date=2023-09-01&end_date=2023-09-30&grid_level=0.5
+
+Grid Square Detail Endpoint: [https://habhub.whoi.edu/services/api/v1/ifcb-spatial-grid/[grid_id_string]]
+
+Example request with date filters: https://habhub.whoi.edu/services/api/v1/ifcb-spatial-grid/drxxk/?start_date=2018-09-18&end_date=2023-09-18&seasonal=false&exclude_month_range=false&smoothing_factor=4&grid_level=0.5
 
 Available filters:
 * start_date (YYYY-MM-DD format) - start date of the requested date range. Defaults to 1 year before the current date. ex: `start_date=2020-12-01`
@@ -61,7 +65,7 @@ This data source provides past biotoxin-based shellfish area closures from state
 
 This resource does not provide up-to-date information of HAB-related shellfishing closures. Check with state and/or local authorities before harvesting. For the most up-to-date information, see sites maintained by [Maine Department of Marine Resources](https://www.maine.gov/dmr/fisheries/shellfish/closures), [New Hampshire Department of Environmental Services](https://www4.des.state.nh.us/CoastalAtlas/Atlas.html), and [Massachusetts Division of Marine Fisheries](https://www.mass.gov/lists/biotoxin-notices) and seek guidance from local town managers before harvesting.
 
-Example request with date filters: https://habhub.whoi.edu/services/api/v1/area-closures/?start_date=2018-09-18&end_date=2023-09-18&seasonal=false&exclude_month_range=false&states=MA,NH
+Example request with all filters: https://habhub.whoi.edu/services/api/v1/area-closures/?start_date=2018-09-18&end_date=2023-09-18&seasonal=false&exclude_month_range=false&states=MA,NH
 
 * start_date (YYYY-MM-DD format) - start date of the requested date range. Defaults to 1 year before the current date. ex: `start_date=2020-12-01`
 * end_date (YYYY-MM-DD format) - end date of the requested date range. Defaults to the current date. ex: `end_date=2023-12-31`
