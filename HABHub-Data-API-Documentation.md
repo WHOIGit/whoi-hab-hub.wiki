@@ -61,7 +61,7 @@ This data source provides past biotoxin-based shellfish area closures from state
 
 This resource does not provide up-to-date information of HAB-related shellfishing closures. Check with state and/or local authorities before harvesting. For the most up-to-date information, see sites maintained by [Maine Department of Marine Resources](https://www.maine.gov/dmr/fisheries/shellfish/closures), [New Hampshire Department of Environmental Services](https://www4.des.state.nh.us/CoastalAtlas/Atlas.html), and [Massachusetts Division of Marine Fisheries](https://www.mass.gov/lists/biotoxin-notices) and seek guidance from local town managers before harvesting.
 
-Example request with date filters: https://habhub.whoi.edu/services/api/v1/closures/?start_date=2018-09-18&end_date=2023-09-18&seasonal=false&exclude_month_range=false&states=MA,NH
+Example request with date filters: https://habhub.whoi.edu/services/api/v1/area-closures/?start_date=2018-09-18&end_date=2023-09-18&seasonal=false&exclude_month_range=false&states=MA,NH
 
 * start_date (YYYY-MM-DD format) - start date of the requested date range. Defaults to 1 year before the current date. ex: `start_date=2020-12-01`
 * end_date (YYYY-MM-DD format) - end date of the requested date range. Defaults to the current date. ex: `end_date=2023-12-31`
