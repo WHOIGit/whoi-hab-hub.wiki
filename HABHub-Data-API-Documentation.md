@@ -51,7 +51,7 @@ This data source provides shellfish toxicity measurements for _Alexandrium caten
 
 Endpoint: https://habhub.whoi.edu/services/api/v1/stations/
 
-Example request with date filters: https://habhub.whoi.edu/services/api/v1/stations/?start_date=2023-09-01&end_date=2023-09-30
+Example request with date filters: https://habhub.whoi.edu/services/api/v1/stations/?start_date=2020-09-01&end_date=2020-09-30
 
 Available filters:
 * start_date (YYYY-MM-DD format) - start date of the requested date range. Defaults to 1 year before the current date. ex: `start_date=2020-12-01`
@@ -77,14 +77,15 @@ Example request with all filters: https://habhub.whoi.edu/services/api/v1/area-c
 
 Below is a basic code example of how to use the Python Request library to make an API request:
 
-`import requests
+```
+import requests
 
 params = {
-    'action': 'subscribe',
-    'callbackurl': '',
-    'comment': '',
-    'oauth_consumer_key': '',
-    'oauth_nonce': '',
-    # more key=value pairs as appeared in your query string
+    'start_date': '2020-09-01',
+    'end_date': '2020-09-30',
+    'seasonal': False,
+    'exclude_month_range': False,
 }
-r = requests.get("http://wbsapi.withings.net/notify", params=params)`
+r = requests.get("https://habhub.whoi.edu/services/api/v1/stations/", params=params)
+print(r.text)
+```
