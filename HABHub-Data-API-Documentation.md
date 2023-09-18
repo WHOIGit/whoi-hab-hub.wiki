@@ -10,10 +10,11 @@ There are four different HAB data sources that are available from the API.
 
 ### Cell Concentration and Biovolume Data (Fixed Locations)
 
-This data source provides Cell Concentration data collected from IFCBs at fixed locations.
+This data source provides Cell Concentration data collected from IFCBs at fixed locations. The All Locations endpoint only returns aggregated Max/Mean data for each location. To view the full time-series data for each location, you need to use the Location Detail endpoint to view a specific location by its numeric `id` (ex: 1)
 
 All Locations Endpoint: https://habhub.whoi.edu/services/api/v1/ifcb-datasets/
-Single Location Endpoint: https://habhub.whoi.edu/services/api/v1/ifcb-datasets/[location_id]
+
+Location Detail Endpoint: https://habhub.whoi.edu/services/api/v1/ifcb-datasets/[location_id_number]
 
 Example request with date filters: https://habhub.whoi.edu/services/api/v1/ifcb-datasets/?start_date=2023-09-01&end_date=2023-09-30
 
