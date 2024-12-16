@@ -31,8 +31,8 @@ species = "Alexandrium_catenella"
 # dataset_id = ""
 model_id = "HABLAB_20240110_Tripos2"
 score_gte = ".9"
-# bbox_sw = "lat,long"
-# bbox_ne = "lat,long"
+# bbox_sw = "long,lat"
+# bbox_ne = "long,lat"
 
 
 def fetch_paginated_results(api_url, params=None):
