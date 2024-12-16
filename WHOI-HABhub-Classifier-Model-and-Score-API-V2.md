@@ -50,9 +50,6 @@ def fetch_paginated_results(api_url, params=None):
     all_results = []
 
     while True:
-        # Update the parameters to
-        # params.update({"page": page})
-
         # Make the API request
         response = requests.get(api_url, params=params)
 
@@ -71,7 +68,7 @@ def fetch_paginated_results(api_url, params=None):
 
         # Get the results
         results = data["results"]["hits"]["hits"]
-        print(results, len(results))
+
         # Add the current page's results to the combined list
         all_results.extend(results)
 
@@ -85,6 +82,7 @@ def fetch_paginated_results(api_url, params=None):
 # Example usage
 if __name__ == "__main__":
     API_URL = "https://habhub-api.whoi.edu/api/v2/ifcb-species-scores/"
+    # Adjust parameters as needed
     PARAMS = {
         "start_date": start_date,
         "end_date": end_date,
@@ -94,7 +92,7 @@ if __name__ == "__main__":
         "score_gte": score_gte,
         # "bbox_sw": bbox_sw,
         # "bbox_ne": bbox_ne,
-    }  # Adjust parameters as needed
+    }  
 
     try:
         combined_results = fetch_paginated_results(API_URL, params=PARAMS)
