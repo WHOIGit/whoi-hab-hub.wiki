@@ -2,7 +2,7 @@
 
 Classifer Scores Endpoint: [https://habhub-api.whoi.edu/api/v2/ifcb-species-scores/]
 
-Example request with date filters: https://habhub-api.whoi.edu/api/v2/ifcb-species-scores/?start_date=2023-09-01&end_date=2023-09-30
+Example request with date filters: https://habhub-api.whoi.edu/api/v2/ifcb-species-scores/?start_date=2023-06-01&end_date=2023-06-15&species=Alexandrium_catenella&model_id=HABLAB_20240110_Tripos2&score_gte=.9
 
 Available filters:
 * start_date (YYYY-MM-DD format) - start date of the requested date range. Defaults to 1 year before the current date. ex: `start_date=2020-12-01`
@@ -10,11 +10,13 @@ Available filters:
 * species (string) - comma separated list of species IDs to find. ex: `species=Alexandrium_catenella,Margalefidinium`
 * dataset_id (string) - comma separated list of dataset IDs to find. ex: `dataset_id=nauset,mvco`
 * model_id (string) - comma separated list of classifier model IDs to find. ex: `model_id=HABLAB_20240110_Tripos2`
-* score_gte (decimal) - classifiers score threshold to filter results that are greater than or equal to. ex. `score_gte=.9`
+* score_gte (decimal) - classifiers score threshold to filter results that are greater than or equal to. ex: `score_gte=.9`
 
 Geo filter - limit results to a given bounding box created by the SW and NE points of the box. Both points must be specified:
-* bbox_sw (string) - comma separated list of latitude/longitude for the SW point of the box. ex: bbox_sw=-70.773926,41.508899
-* bbox_ne (string) - comma separated list of latitude/longitude for the NE point of the box. ex: bbox_ne=-69.697266,42.118917
+* bbox_sw (string) - comma separated list of latitude/longitude for the SW point of the box. ex: `bbox_sw=-70.773926,41.508899`
+* bbox_ne (string) - comma separated list of latitude/longitude for the NE point of the box. ex: `bbox_ne=-69.697266,42.118917`
+
+The API response is paginated with a 100 results per page. To get all the results for a given query in a single request, you'll need to loop through the responses. An example of how to do this with Python is provided below.
 
 ## Python code example
 
