@@ -13,8 +13,8 @@ Available filters:
 * score_gte (decimal) - classifiers score threshold to filter results that are greater than or equal to. ex: `score_gte=.9`
 
 Geo filter - limit results to a given bounding box created by the SW and NE points of the box. Both points must be specified:
-* bbox_sw (string) - comma separated list of latitude/longitude for the SW point of the box. ex: `bbox_sw=-70.773926,41.508899`
-* bbox_ne (string) - comma separated list of latitude/longitude for the NE point of the box. ex: `bbox_ne=-69.697266,42.118917`
+* bbox_sw (string) - comma separated list of longitude/latitude (GeoJSON format) for the SW point of the box. ex: `bbox_sw=-70.773926,41.508899`
+* bbox_ne (string) - comma separated list of longitude/latitude (GeoJSON format) for the NE point of the box. ex: `bbox_ne=-69.697266,42.118917`
 
 The API response is paginated with a 100 results per page. To get all the results for a given query in a single request, you'll need to loop through the responses. An example of how to do this with Python is provided below.
 
