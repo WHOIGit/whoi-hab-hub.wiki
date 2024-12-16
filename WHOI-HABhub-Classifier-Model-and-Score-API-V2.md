@@ -1,8 +1,8 @@
 ## Using the V2 API to get class scores from different classifier models
 
-Classifer Scores Endpoint: [https://habhub-api.whoi.edu/api/v2/ifcb-species-scores/]
+Classifer Scores Endpoint: https://habhub-api.whoi.edu/api/v2/ifcb-species-scores/
 
-Example request with date filters: https://habhub-api.whoi.edu/api/v2/ifcb-species-scores/?start_date=2023-06-01&end_date=2023-06-15&species=Alexandrium_catenella&model_id=HABLAB_20240110_Tripos2&score_gte=.9
+Example request with filters: https://habhub-api.whoi.edu/api/v2/ifcb-species-scores/?start_date=2023-06-01&end_date=2023-06-15&species=Alexandrium_catenella&model_id=HABLAB_20240110_Tripos2&score_gte=.9
 
 Available filters:
 * start_date (YYYY-MM-DD format) - start date of the requested date range. Defaults to 1 year before the current date. ex: `start_date=2020-12-01`
