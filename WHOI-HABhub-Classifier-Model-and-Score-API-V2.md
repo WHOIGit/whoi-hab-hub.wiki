@@ -26,13 +26,13 @@ import requests
 # set your filter parameters
 # all parameters are optional, but unfiltered searches may return millions of results so use caution
 start_date = "2023-06-01"
-end_date = "2023-06-30"
+end_date = "2023-07-30"
 species = "Alexandrium_catenella"
 # dataset_id = ""
 model_id = "HABLAB_20240110_Tripos2"
 score_gte = ".9"
-# bbox_sw = "long,lat"
-# bbox_ne = "long,lat"
+# bbox_sw = "lat,long"
+# bbox_ne = "lat,long"
 
 
 def fetch_paginated_results(api_url, params=None):
@@ -60,19 +60,18 @@ def fetch_paginated_results(api_url, params=None):
 
         # Parse the JSON response
         data = response.json()
+        # Get the results
+        results = data["results"]
+        print(results, len(results))
+        # Add the current page's results to the combined list
+        all_results.extend(results)
 
         # Get next/prev links
         links = data.get("links", None)
         # Check if there are more pages
         # Assuming the API provides a "next" field to indicate the next page
-        if not links:
+        if not links["next"]:
             break
-
-        # Get the results
-        results = data["results"]["hits"]["hits"]
-
-        # Add the current page's results to the combined list
-        all_results.extend(results)
 
         # Update the API URL to get next page of results
         api_url = links["next"]
@@ -84,7 +83,6 @@ def fetch_paginated_results(api_url, params=None):
 # Example usage
 if __name__ == "__main__":
     API_URL = "https://habhub-api.whoi.edu/api/v2/ifcb-species-scores/"
-    # Adjust parameters as needed
     PARAMS = {
         "start_date": start_date,
         "end_date": end_date,
@@ -94,7 +92,7 @@ if __name__ == "__main__":
         "score_gte": score_gte,
         # "bbox_sw": bbox_sw,
         # "bbox_ne": bbox_ne,
-    }  
+    }  # Adjust parameters as needed
 
     try:
         combined_results = fetch_paginated_results(API_URL, params=PARAMS)
